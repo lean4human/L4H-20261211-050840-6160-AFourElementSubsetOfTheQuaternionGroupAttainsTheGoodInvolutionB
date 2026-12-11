@@ -24,6 +24,30 @@
           "value": "Ta 的问题 11.7(arXiv:2505.08090v5,第 27 页)问:对有限群中对共轭封闭的子集,当该子集生成的群的中心至少有两个元素且该子集至少有两个共轭轨道时,Ta 的推论 6.12 中关于该子集上共轭拟群的好对合个数的上界是否总是严格的。一个显式例子即可回答。\n\n证明是直接计算:显式确定该子集的好对合(恰有四个),并算出自同构群的阶为 8。由此好对合个数 4 等于 8 与 4(即中心的阶以轨道数为指数的幂)中的较小者,故问题 11.7 的答案为否,且无需改变这一非严格上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity map counts as a good involution and as an automorphism.",
+        "correspondence": {
+          "conclusion": "$\\langle X\\rangle=Q_8$, $|Z(H)|=2$, $k=2$, $|\\Good(\\Conj X)|=4=\\min(8,2^2)$, $|\\Aut(\\Conj X)|=8$. Consequently the bound of Ta's Corollary 6.12 is not always strict under $|Z|\\ge2$, $k\\ge2$.",
+          "correspondence": "The shared definitions follow note.tex §1 exactly: `wpIsGood` encodes ρ²=id, ρ(xyx⁻¹)=xρ(y)x⁻¹ and s_{ρ(x)}=s_x⁻¹ as ρ(x)yρ(x)⁻¹ = x⁻¹yx; `wpIsQAut` is a bijection X≃X with f(xyx⁻¹)=f(x)f(y)f(x)⁻¹; `wpZ` is Z(⟨X⟩); and `wpOrbitCount` takes the quotient by H-conjugacy, which is already an equivalence relation. In Mathlib's `QuaternionGroup 2`, the elements a 1, a 3 = (a 1)⁻¹, xa 0 and xa 2 = (xa 0)⁻¹ are exactly ±i and ±j, with xa 0·xa 0 = a 2 = −1. So the first conjunct is Proposition 1 verbatim: ⟨X⟩=Q8, |Z|=2, k=2, |Good|=4=min(8,2²), |Aut|=8. The added second conjunct exactly negates Problem 11.7's universal strictness under the hypotheses quoted in the note (nonempty, conjugation-closed, |Z|≥2, k≥2), which is the paper's stated main point.",
+          "definitions": "Setting (note §1): $X$ a nonempty finite subset of a finite group $G$, closed under conjugation by $H=\\langle X\\rangle$; $s_x(y)=xyx^{-1}$; $Z=Z(H)$; $\\Omega=X/H$ the set of $H$-conjugation orbits in $X$, $k=|\\Omega|$. A good involution is a map $\\rho:X\\to X$ with $\\rho^2=\\mathrm{id}$, $\\rho s_x=s_x\\rho$, $s_{\\rho(x)}=s_x^{-1}$ for all $x\\in X$ (identity included). $\\Good(\\Conj X)$ is the set of good involutions. A quandle automorphism is a bijection $f:X\\to X$ with $f(s_x(y))=s_{f(x)}(f(y))$; $\\Aut(\\Conj X)$ is the set of these. $Q_8=\\{\\pm1,\\pm i,\\pm j,\\pm k\\}$ is the quaternion group.",
+          "hypotheses": "None beyond the explicit choice of $X$. Problem 11.7's hypotheses: $X$ nonempty, closed under $H$-conjugation, $|Z|\\ge2$, $k\\ge2$.",
+          "reviewer": "site-review-oQNhulu39QF_5ML2FkoLq4aSRl24c1JdvZD-MMqmwR0",
+          "scope": "Original curated target direct-54acd3d6dd7617b4207866a8 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Setting: $X$ is a nonempty subset of a finite group $G$, closed under conjugation by $H=\\langle X\\rangle$; $s_x(y)=xyx^{-1}$; $Z=Z(H)$; $k$ is the number of $H$-conjugation orbits in $X$. A good involution is a map $\\rho:X\\to X$ with $\\rho^2=\\mathrm{id}$, $\\rho s_x=s_x\\rho$ and $s_{\\rho(x)}=s_x^{-1}$ for all $x\\in X$; $\\mathrm{Good}$ is their set. $\\mathrm{Aut}$ is the set of quandle automorphisms of $X$ (bijections $f$ with $f(s_x(y))=s_{f(x)}(f(y))$). Claim: in $Q_8=\\{\\pm1,\\pm i,\\pm j,\\pm k\\}$ take $X=\\{i,-i,j,-j\\}$. Then $\\langle X\\rangle=Q_8$, $|Z|=2$, $k=2$ (orbits $\\{\\pm i\\},\\{\\pm j\\}$), $|\\mathrm{Aut}|=8$ and $|\\mathrm{Good}|=4=\\min(8,2^2)$. Hence the bound $|\\mathrm{Good}|\\le\\min(|\\mathrm{Aut}|,|Z|^k)$ is not always strict when $|Z|\\ge2$ and $k\\ge2$."
+        },
+        "dependencies": "Kamada--Oshiro Theorem 3.2 (good involutions of $R_4$); Elhamdadi--MacQuarrie--Restrepo automorphism formula; the proof in the note is direct.",
+        "domains": "$G=Q_8$, $X=\\{i,-i,j,-j\\}\\subseteq Q_8$. For the refutation part: $G$ ranges over finite groups and $X$ over subsets of $G$.",
+        "evidence": {
+          "audit_sha256": "de1d5fae86a123a77da299d2a077c58041603e112ee4c8f5625fb223459f5dea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1d8dcec38e0cef9e0b20d776f4004a19771375489342c48e644e298a0c2a2627"
+        },
+        "nonvacuity": "Concrete instance; the hypotheses of Problem 11.7 hold for this $X$ (two orbits $\\{\\pm i\\},\\{\\pm j\\}$, center $\\{\\pm1\\}$).",
+        "preparer": "site-publication-6d381c06fe3b3590040428e30df3be4bb9e04c42",
+        "reviewer": "site-review-oQNhulu39QF_5ML2FkoLq4aSRl24c1JdvZD-MMqmwR0",
+        "source_sha256": "4941f2733521af4efe552013186c6b8790aedd995c59ca7b57aafb82bb670333",
+        "target_digest": "03d5e6a76865b98990df9ef5eb5221dcdcde5211486869aae80d36dd39307f6d"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "6d381c06fe3b3590040428e30df3be4bb9e04c42",
         "sha256": "4941f2733521af4efe552013186c6b8790aedd995c59ca7b57aafb82bb670333"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03d5e6a76865b98990df9ef5eb5221dcdcde5211486869aae80d36dd39307f6d"
     }
   }
